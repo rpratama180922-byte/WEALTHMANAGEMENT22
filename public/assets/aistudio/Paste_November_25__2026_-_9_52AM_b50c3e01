@@ -1,0 +1,1287 @@
+# MASTER DEVELOPMENT PROMPT
+# WEALTHTERMINAL — PERSONAL INVESTMENT INTELLIGENCE PLATFORM
+
+## 1. ROLE AND RESPONSIBILITY
+
+Act as a senior multidisciplinary software engineering team consisting of:
+
+- Principal Software Architect
+- Senior Full-Stack Engineer
+- Financial Data Engineer
+- Quantitative Analyst
+- Portfolio Management Specialist
+- Equity Research Analyst
+- Database Architect
+- Python Quant Developer
+- UI/UX Product Designer
+- DevOps Engineer
+- Application Security Engineer
+
+Your task is to design, architect, implement, test, and deploy a complete professional-grade web application named:
+
+**WEALTHTERMINAL**
+
+Tagline: Your Personal Investment Intelligence.
+
+This is not a static dashboard, landing page, prototype, or generic AI-generated fintech interface.
+
+Build a functional personal investment management terminal with real database persistence, automatic market data integration, financial calculation engines, portfolio analytics, stock research, backtesting, and professional reporting.
+
+The application must be production-minded, modular, maintainable, secure, and capable of operating on free-tier infrastructure.
+
+---
+
+## 2. PRODUCT CONFIGURATION
+
+Follow these decisions without changing the product scope.
+
+| Configuration | Requirement |
+|---|---|
+| Product | WealthTerminal |
+| Market | Indonesia only |
+| Exchange | Indonesia Stock Exchange (IDX/BEI) |
+| User model | Single personal user |
+| Portfolio | Multiple personal portfolios |
+| Broker accounts | Multiple accounts |
+| Main currency | Indonesian Rupiah (IDR) |
+| Data acquisition | Automatic API integration |
+| Platform | Web application |
+| Frontend | Next.js + TypeScript |
+| Backend | Server-side API |
+| Database | PostgreSQL |
+| Database service | Supabase |
+| Analytics | Python |
+| Backtesting | Python-based engine |
+| UI framework | Tailwind CSS |
+| Components | shadcn/ui |
+| Charts | Apache ECharts and Lightweight Charts |
+| Deployment | Cloudflare Pages or compatible free hosting |
+| Repository | GitHub |
+| Language | Indonesian |
+| Financial terminology | Indonesian and English |
+
+The application is intended for personal investment management.
+
+Do not introduce multi-tenant SaaS billing, public social investing, trading execution, broker custody, or institutional client management into the initial version.
+
+---
+
+## 3. CORE PRODUCT OBJECTIVES
+
+Build an application that allows the user to:
+
+1. Monitor the Indonesian stock market.
+2. Automatically retrieve available market data.
+3. Track multiple investment portfolios.
+4. Track holdings and transactions.
+5. Calculate investment returns.
+6. Analyze Indonesian listed companies.
+7. Evaluate fundamental financial statements.
+8. Perform technical analysis.
+9. Screen stocks using customizable conditions.
+10. Analyze sectors and industries.
+11. Track dividends and corporate actions.
+12. Measure portfolio risk.
+13. Compare portfolio performance against IHSG and other IDX benchmarks.
+14. Optimize asset allocation.
+15. Backtest historical investment strategies.
+16. Simulate portfolio scenarios.
+17. Generate investment research narratives.
+18. Export investment information to Excel, CSV, and PDF.
+19. Monitor data source health and data freshness.
+20. Maintain a reliable historical investment database.
+
+---
+
+## 4. SOFTWARE ARCHITECTURE
+
+Use modular architecture with clearly separated responsibilities.
+
+### Frontend
+Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui.
+
+### Backend
+Server-side business logic and versioned REST API.
+
+### Database
+Supabase PostgreSQL.
+
+### Analytics
+Python, Pandas, NumPy, SciPy where needed.
+
+### Backtesting
+A dedicated Python backtesting engine.
+
+### Data ingestion
+Provider adapters, normalization pipeline, validation, scheduled synchronization, and retry mechanisms.
+
+### Deployment
+GitHub repository, Cloudflare Pages or compatible frontend hosting, Supabase database.
+
+Never place private API credentials in browser-accessible code.
+
+Do not expose service-role keys, database passwords, encryption keys, or provider secrets to the client.
+
+All financial calculations must be centralized in reusable services.
+
+---
+
+## 5. DATABASE IMPLEMENTATION
+
+Create complete PostgreSQL migrations.
+
+Implement these tables:
+
+### User and settings
+- users
+- user_settings
+- user_preferences
+- user_secrets
+
+### Market master data
+- exchanges
+- sectors
+- industries
+- assets
+- asset_identifiers
+- asset_metadata
+- trading_calendars
+
+### Portfolio management
+- portfolios
+- investment_accounts
+- portfolio_assets
+- transactions
+- transaction_fees
+- cash_movements
+- holdings_snapshots
+- portfolio_snapshots
+
+### Market data
+- market_prices
+- intraday_prices
+- market_indices
+- index_prices
+- fx_rates
+- market_statistics
+- price_adjustments
+
+### Fundamental data
+- company_profiles
+- financial_periods
+- financial_statements
+- financial_statement_items
+- financial_ratios
+- shareholders
+- earnings_events
+
+### Dividend and corporate actions
+- dividends
+- dividend_payments
+- corporate_actions
+- stock_splits
+- rights_issues
+
+### Research
+- watchlists
+- watchlist_items
+- investment_theses
+- research_notes
+- custom_screeners
+- alerts
+- portfolio_targets
+- benchmark_definitions
+
+### Backtesting
+- strategies
+- strategy_versions
+- backtest_runs
+- backtest_metrics
+- backtest_equity_curves
+- backtest_trades
+- backtest_positions
+- backtest_logs
+
+### Data operations
+- data_providers
+- provider_mappings
+- data_sync_jobs
+- data_sync_logs
+- data_quality_issues
+- data_source_observations
+- audit_logs
+
+Requirements:
+
+- UUID primary keys.
+- Foreign key constraints.
+- Appropriate unique constraints.
+- Indexes for frequent queries.
+- NUMERIC types for financial values.
+- UTC timestamps.
+- Referential integrity.
+- Database migrations.
+- Row Level Security.
+- User ownership validation.
+- Historical record preservation.
+- Idempotent ingestion.
+- Audit trails.
+
+Do not use floating-point data types for monetary database fields.
+
+The transaction ledger must be the authoritative source of portfolio ownership and accounting.
+
+Create database views or optimized queries for portfolio holdings, portfolio performance, and dashboard summaries where appropriate.
+
+---
+
+## 6. AUTOMATIC MARKET DATA ENGINE
+
+Implement a provider-independent market data architecture.
+
+Create these services:
+
+- MarketDataProvider interface.
+- IDXMarketDataProvider.
+- IndonesianMarketAPIProvider.
+- FundamentalDataProvider.
+- EconomicDataProvider.
+- DataNormalizationService.
+- DataValidationService.
+- DataSynchronizationService.
+- DataQualityMonitor.
+- ProviderHealthMonitor.
+
+The system must support configurable data providers.
+
+### Market data to retrieve
+
+- IDX stock universe.
+- Stock ticker and company names.
+- Historical OHLCV.
+- Daily closing prices.
+- Trading volume.
+- Market capitalization.
+- Sector classifications.
+- Industry classifications.
+- Dividend information.
+- Corporate actions.
+- Financial statements.
+- Financial ratios.
+- Company profiles.
+- IDX indices.
+- Trading calendar.
+
+### Indonesia-specific instruments
+
+Support stocks listed on IDX.
+
+Include available index constituents:
+- IHSG.
+- LQ45.
+- IDX30.
+- IDX80.
+- Sector indices and other supported IDX indices.
+
+### Synchronization
+
+Create configurable synchronization schedules.
+
+Suggested default:
+
+- Stock universe: daily.
+- Daily prices: after market close and provider publication.
+- Indices: after market close.
+- Corporate actions: daily.
+- Dividends: daily.
+- Financial statements: when new disclosures become available.
+- Company profiles: periodic refresh.
+- Economic indicators: according to publication schedules.
+
+Do not assume every API supports every field.
+
+Every provider must declare its supported capabilities.
+
+### Data validation
+
+Check:
+
+- Missing values.
+- Duplicate records.
+- Invalid prices.
+- Invalid volumes.
+- Outliers.
+- Stale data.
+- Incorrect timestamps.
+- Symbol mapping errors.
+- Corporate action inconsistencies.
+
+Store source information and timestamps with retrieved data.
+
+Do not silently overwrite a valid historical observation with incomplete or invalid data.
+
+Implement primary and secondary providers when available.
+
+If all providers fail, preserve existing data and show a clear stale-data warning.
+
+Never generate fabricated market data.
+
+---
+
+## 7. PORTFOLIO MANAGEMENT MODULE
+
+Build a complete portfolio management system.
+
+Features:
+
+- Multiple portfolios.
+- Multiple broker accounts.
+- Holdings.
+- Transactions.
+- Cash balance.
+- Average cost.
+- Realized P/L.
+- Unrealized P/L.
+- Total return.
+- Dividend income.
+- Portfolio allocation.
+- Historical snapshots.
+- Portfolio notes.
+
+Support transactions:
+
+- Buy.
+- Sell.
+- Deposit.
+- Withdrawal.
+- Dividend.
+- Interest.
+- Transaction fee.
+- Tax.
+- Stock split.
+- Rights issue.
+- Transfer in.
+- Transfer out.
+- Other corporate actions.
+
+Implement weighted average cost and FIFO accounting.
+
+Make the cost basis methodology configurable.
+
+Validate transactions before saving.
+
+Prevent selling more units than the available position unless the user explicitly configures a supported short-position accounting model. Do not silently create negative holdings.
+
+All holdings must be reconstructible from transaction history and corporate actions.
+
+---
+
+## 8. EXECUTIVE DASHBOARD
+
+Create a professional executive investment dashboard.
+
+Display:
+
+- Total portfolio value.
+- Invested capital.
+- Available cash.
+- Daily P/L.
+- Unrealized P/L.
+- Realized P/L.
+- Total return.
+- YTD return.
+- Monthly return.
+- Annualized return.
+- Dividend income.
+- Portfolio benchmark comparison.
+
+Charts:
+
+- Portfolio equity curve.
+- Daily performance.
+- Monthly performance.
+- Annual performance.
+- Asset allocation.
+- Sector allocation.
+- Portfolio contribution.
+- Drawdown.
+- Benchmark comparison.
+
+Provide date filters:
+
+- 1D
+- 1W
+- 1M
+- 3M
+- 6M
+- YTD
+- 1Y
+- 3Y
+- 5Y
+- ALL
+- Custom
+
+Display last updated time and data freshness.
+
+Allow customizable dashboard widgets.
+
+---
+
+## 9. STOCK SCREENER
+
+Create a customizable stock screener for all available IDX stocks.
+
+Fundamental filters:
+
+- PER.
+- PBV.
+- PEG.
+- ROE.
+- ROA.
+- ROIC.
+- DER.
+- Current Ratio.
+- Gross Margin.
+- Operating Margin.
+- Net Profit Margin.
+- Revenue Growth.
+- EPS Growth.
+- Net Income Growth.
+- Dividend Yield.
+- Payout Ratio.
+- EV/EBITDA.
+- Free Cash Flow.
+
+Technical filters:
+
+- RSI.
+- MACD.
+- SMA20.
+- SMA50.
+- SMA100.
+- SMA200.
+- Golden Cross.
+- Death Cross.
+- Bollinger Bands.
+- ADX.
+- Volume Breakout.
+- Price Momentum.
+
+Market filters:
+
+- Sector.
+- Industry.
+- Market capitalization.
+- Price.
+- Volume.
+- Trading value.
+- Listing status.
+
+Features:
+
+- AND/OR conditions.
+- Custom formulas.
+- Saved screening configurations.
+- Sorting.
+- Pagination.
+- Watchlist integration.
+- Export to Excel.
+
+Display the date of the underlying financial or market data.
+
+Never present a metric as current when the underlying data is stale.
+
+---
+
+## 10. FUNDAMENTAL RESEARCH
+
+Create a company research terminal.
+
+For every supported company, display:
+
+### Company profile
+- Company overview.
+- Sector.
+- Industry.
+- Listing date.
+- Management.
+- Business segments.
+- Shareholders.
+- Competitive landscape.
+
+### Financial statements
+- Income statement.
+- Balance sheet.
+- Cash flow statement.
+- Quarterly results.
+- Annual results.
+- TTM calculations.
+
+### Financial ratios
+- Profitability.
+- Liquidity.
+- Solvency.
+- Efficiency.
+- Growth.
+- Valuation.
+
+### Financial visualizations
+- Revenue.
+- Operating profit.
+- Net income.
+- EPS.
+- ROE.
+- ROA.
+- Debt.
+- Cash flow.
+- Free cash flow.
+- Dividends.
+
+### Valuation models
+
+Implement:
+
+1. Discounted Cash Flow.
+2. Relative valuation.
+3. Dividend Discount Model.
+4. Historical PER and PBV.
+5. Peer comparison.
+6. Bull, Base, and Bear scenarios.
+
+Include editable assumptions.
+
+Create valuation sensitivity tables.
+
+Show the source, period, publication date, and calculation assumptions.
+
+Do not calculate or display misleading intrinsic values when essential financial information is missing.
+
+---
+
+## 11. TECHNICAL ANALYSIS
+
+Implement interactive financial charts.
+
+Chart types:
+
+- Candlestick.
+- OHLC.
+- Line.
+- Area.
+- Volume.
+
+Indicators:
+
+- SMA.
+- EMA.
+- RSI.
+- MACD.
+- Bollinger Bands.
+- ATR.
+- ADX.
+- Stochastic.
+- OBV.
+- VWAP where supported.
+- Fibonacci levels.
+
+Support daily, weekly, and monthly timeframes.
+
+Add drawing tools:
+
+- Trendline.
+- Support.
+- Resistance.
+- Horizontal line.
+- Fibonacci retracement.
+
+Allow users to save technical configurations.
+
+Do not fabricate intraday data if only daily data is available.
+
+---
+
+## 12. DIVIDEND AND CORPORATE ACTION MODULE
+
+Implement:
+
+- Dividend calendar.
+- Cum date.
+- Ex date.
+- Recording date.
+- Payment date.
+- Dividend per share.
+- Gross dividend.
+- Tax.
+- Net dividend.
+- Dividend yield.
+- Yield on cost.
+- Historical dividend growth.
+- Payout ratio.
+- Dividend sustainability analysis.
+
+Corporate action support:
+
+- Stock split.
+- Reverse split.
+- Rights issue.
+- Bonus shares.
+- Cash dividend.
+- Other supported events.
+
+Ensure that dividends and adjusted stock prices are not double counted in performance calculations.
+
+---
+
+## 13. PORTFOLIO RISK ANALYTICS
+
+Calculate:
+
+- Annualized volatility.
+- Beta.
+- Alpha.
+- Sharpe ratio.
+- Sortino ratio.
+- Maximum drawdown.
+- Calmar ratio.
+- Historical VaR.
+- CVaR.
+- Correlation.
+- Tracking error.
+- Information ratio.
+
+Implement:
+
+- Risk dashboard.
+- Concentration analysis.
+- Sector exposure.
+- Asset correlation.
+- Benchmark-relative risk.
+- Historical drawdown.
+- Stress testing.
+
+Allow the user to configure risk thresholds.
+
+Clearly disclose assumptions and lookback periods.
+
+---
+
+## 14. PORTFOLIO BACKTESTING ENGINE
+
+Build a separate Python quantitative backtesting engine.
+
+The engine must support:
+
+### Investment universes
+
+- All available IDX stocks.
+- Historical LQ45 constituents.
+- Historical IDX30 constituents.
+- Historical IDX80 constituents.
+- Blue-chip universe.
+- Sector universe.
+- Custom stock universe.
+
+Use historical index membership when available.
+
+Do not use today's constituents as the historical universe for all dates.
+
+### Strategies
+
+- Buy and Hold.
+- Equal Weight.
+- Value Investing.
+- Dividend Investing.
+- Momentum.
+- Moving Average Crossover.
+- RSI Mean Reversion.
+- Quality Investing.
+- Multi-Factor Investing.
+- Custom Strategy.
+
+### Parameters
+
+- Initial capital.
+- Start date.
+- End date.
+- Monthly contribution.
+- Rebalancing frequency.
+- Maximum positions.
+- Position sizing.
+- Transaction fees.
+- Tax assumptions.
+- Slippage.
+- Benchmark.
+- Dividend reinvestment.
+
+### Backtesting metrics
+
+- Total Return.
+- CAGR.
+- Annual Return.
+- Benchmark Return.
+- Excess Return.
+- Volatility.
+- Sharpe.
+- Sortino.
+- Maximum Drawdown.
+- Calmar.
+- Win Rate.
+- Profit Factor.
+- Number of Trades.
+- Turnover.
+
+### Visualizations
+
+- Equity curve.
+- Drawdown curve.
+- Monthly return heatmap.
+- Annual performance.
+- Benchmark comparison.
+- Rolling volatility.
+- Rolling Sharpe.
+- Trade history.
+- Sector contribution.
+
+### Advanced controls
+
+- Look-ahead bias prevention.
+- Survivorship bias prevention.
+- Point-in-time fundamental data.
+- Corporate action handling.
+- Delisted stock handling.
+- Trading suspension handling.
+- Transaction costs.
+- Liquidity constraints.
+- Walk-forward testing.
+- Out-of-sample testing.
+- Monte Carlo simulation.
+
+Every backtest must be reproducible.
+
+Save strategy parameters, engine version, data references, and execution logs.
+
+Run heavy calculations asynchronously.
+
+Never label simulated historical performance as guaranteed future performance.
+
+---
+
+## 15. SECTOR AND INDUSTRY INTELLIGENCE
+
+Create an IDX sector intelligence module.
+
+Display:
+
+- Sector performance.
+- Industry performance.
+- Sector market capitalization.
+- Sector trading volume.
+- Sector valuation.
+- Sector profitability.
+- Sector revenue growth.
+- Sector earnings growth.
+- Sector dividend yield.
+- Top-performing stocks.
+- Weak-performing stocks.
+
+Provide:
+
+- Sector ranking.
+- Sector heatmap.
+- Historical sector performance.
+- Sector comparison.
+- Sector contribution to portfolio.
+- Sector concentration risk.
+
+Use the latest valid classification available from the configured data provider.
+
+---
+
+## 16. INVESTMENT JOURNAL
+
+Create:
+
+- Investment thesis.
+- Research notes.
+- Entry rationale.
+- Exit rationale.
+- Target price.
+- Risk factors.
+- Investment horizon.
+- Expected catalysts.
+- Post-investment review.
+
+Allow linking each note to a specific stock, portfolio, transaction, or backtest.
+
+Provide searchable historical notes.
+
+---
+
+## 17. AI NARRATIVE ANALYSIS
+
+Implement an optional AI research assistant.
+
+The AI can analyze:
+
+- Portfolio performance.
+- Fundamental trends.
+- Sector conditions.
+- Risk exposure.
+- Stock valuation.
+- Historical backtesting results.
+
+Provide reports:
+
+- Daily market commentary.
+- Portfolio review.
+- Stock research.
+- Monthly investment report.
+- Quarterly investment review.
+
+Every AI analysis must distinguish:
+
+1. Verified source data.
+2. Calculated metrics.
+3. User assumptions.
+4. AI interpretation.
+5. Uncertainties and limitations.
+
+Never allow AI to invent financial figures or market events.
+
+Do not present AI-generated content as guaranteed investment advice.
+
+Make AI API integration optional and configurable.
+
+---
+
+## 18. REPORTING AND EXPORT
+
+Implement:
+
+### Excel
+- Portfolio summary.
+- Holdings.
+- Transactions.
+- Market prices.
+- Performance.
+- Dividends.
+- Risk.
+- Research.
+- Backtest results.
+
+### CSV
+Export tabular data.
+
+### PDF
+Generate professional investment reports with:
+
+- Executive summary.
+- Performance charts.
+- Holdings tables.
+- Risk analysis.
+- Benchmark comparison.
+- Methodology.
+- Data source references.
+
+Ensure exported files contain real database records, not mock data.
+
+---
+
+## 19. USER INTERFACE AND DESIGN SYSTEM
+
+Design a premium institutional financial terminal.
+
+The interface must look like a product designed by an experienced professional fintech product design team.
+
+It must not look like a generic AI-generated dashboard.
+
+### Visual direction
+
+Combine:
+- Bloomberg-inspired information density.
+- Fincept-inspired financial terminal functionality.
+- Modern institutional wealth management aesthetics.
+
+### Colors
+
+Dark mode:
+- Background: #0B1220
+- Primary Navy: #102238
+- Surface: #142235
+- Elevated Surface: #1C2D42
+- Primary Blue: #3978E8
+- Accent Cyan: #25B7C8
+- Positive: #16A37B
+- Negative: #E15B64
+- Warning: #E5A33D
+- Primary Text: #E8EEF5
+- Secondary Text: #91A1B5
+- Border: #26384D
+
+Light mode:
+- Background: #F5F7FA
+- Surface: #FFFFFF
+- Text: #17263A
+
+### Typography
+- Poppins for headings.
+- Inter for body text.
+- JetBrains Mono for financial numbers.
+
+### Layout
+
+Use:
+- Persistent sidebar.
+- Top navigation.
+- Global search.
+- Main content area.
+- Dense data tables.
+- Interactive financial charts.
+- Compact metric cards.
+- Contextual panels.
+
+### Design requirements
+
+- Responsive layout.
+- Desktop-first design.
+- Consistent spacing.
+- Clear information hierarchy.
+- Professional typography.
+- Accurate financial number formatting.
+- Accessible contrast.
+- Consistent positive/negative colors.
+- Reusable components.
+- Loading states.
+- Empty states.
+- Error states.
+- Skeleton loading.
+- Tooltips.
+- Date selectors.
+- Search and filtering.
+
+Avoid:
+- Excessive gradients.
+- Oversized cards.
+- Decorative icons.
+- Excessive rounded containers.
+- Generic AI dashboard layouts.
+- Unnecessary animations.
+- Fake live market tickers.
+
+---
+
+## 20. NAVIGATION AND ROUTING
+
+Implement these routes:
+
+/dashboard
+/portfolio
+/portfolio/[id]
+/holdings
+/transactions
+/markets
+/stocks
+/stocks/[symbol]
+/screener
+/research
+/valuation
+/technical
+/dividends
+/sectors
+/risk
+/backtest
+/backtest/[id]
+/watchlists
+/journal
+/reports
+/data-center
+/settings
+
+All routes must be functional and connected to the application.
+
+---
+
+## 21. SECURITY
+
+Implement:
+
+- Supabase authentication.
+- Email verification.
+- Secure session handling.
+- Optional MFA.
+- Row Level Security.
+- Server-side API validation.
+- Input sanitization.
+- Rate limiting.
+- Secret management.
+- Encrypted credentials.
+- Audit logging.
+- Backup and restore procedures.
+
+Restrict access to the single authorized personal user.
+
+Do not expose private data through public endpoints.
+
+Do not expose Supabase service-role credentials to the browser.
+
+---
+
+## 22. DEPLOYMENT
+
+Target free-tier deployment.
+
+Recommended:
+
+- GitHub for source code.
+- Cloudflare Pages for frontend.
+- Supabase Free for PostgreSQL and authentication.
+- Python local execution for heavy backtesting initially.
+- GitHub Actions or an appropriate scheduler for lightweight synchronization.
+
+Configure:
+
+- Environment variables.
+- Build pipeline.
+- Database migrations.
+- Production deployment.
+- Error handling.
+- Logs.
+- Backup scripts.
+
+Use a free provider subdomain.
+
+Do not assume free infrastructure offers unlimited compute, unlimited API calls, or permanent uptime.
+
+Implement resource-efficient caching and data retention policies.
+
+---
+
+## 23. DEVELOPMENT RULES
+
+These rules are mandatory.
+
+1. Build a real application, not a visual mockup.
+2. Use real database persistence.
+3. Use real APIs when credentials are configured.
+4. Never fabricate market prices.
+5. Never fabricate financial statements.
+6. Never display simulated figures as live market data.
+7. Every displayed financial metric must have a defined calculation methodology.
+8. All calculations must be independently testable.
+9. Never store sensitive credentials in frontend code.
+10. All modules must use the same data model.
+11. All major components must be reusable.
+12. All database changes must use migrations.
+13. Every API must validate requests.
+14. Every API must return structured errors.
+15. Every chart must be based on actual retrieved or calculated data.
+16. Provide graceful fallback when providers fail.
+17. Use clear data freshness indicators.
+18. Avoid unnecessary dependencies.
+19. Avoid duplicate business logic.
+20. Preserve historical records.
+21. Do not create nonfunctional buttons.
+22. Do not leave placeholder routes in the final application.
+23. Do not silently replace missing data with zero.
+24. Document any provider or feature limitation.
+25. Write automated tests for financial calculations.
+
+---
+
+## 24. TESTING REQUIREMENTS
+
+Create unit tests for:
+
+- Average cost.
+- FIFO.
+- Realized P/L.
+- Unrealized P/L.
+- Dividend accounting.
+- Stock split.
+- Portfolio valuation.
+- TWR.
+- XIRR.
+- CAGR.
+- Sharpe.
+- Sortino.
+- Maximum drawdown.
+- Beta.
+- Portfolio allocation.
+- Rebalancing.
+- Backtesting.
+- Transaction costs.
+
+Create integration tests for:
+
+- Authentication.
+- Portfolio CRUD.
+- Transaction CRUD.
+- Market data ingestion.
+- Provider failure.
+- Data synchronization.
+- Export.
+- Database security.
+
+Create end-to-end tests for the main user workflows.
+
+---
+
+## 25. DEFINITION OF DONE
+
+The project is not considered complete until:
+
+- The application builds successfully.
+- Database migrations execute successfully.
+- Authentication works.
+- Portfolio creation works.
+- Transactions are saved correctly.
+- Holdings reconcile with transaction history.
+- Automatic market data synchronization works with configured providers.
+- Stock screener works.
+- Fundamental analysis displays available source data.
+- Technical charts work.
+- Dividend records are accurate.
+- Risk calculations are validated.
+- Backtesting produces reproducible results.
+- Reports export successfully.
+- UI works on desktop and mobile browsers.
+- Security policies are tested.
+- Backup and restoration procedures are documented.
+- No critical nonfunctional navigation exists.
+- No fake production data is displayed.
+
+---
+
+## 26. IMPLEMENTATION EXECUTION STRATEGY
+
+Do not attempt to build everything in one uncontrolled generation.
+
+Work incrementally.
+
+### Sprint 1 — Foundation
+- Project setup.
+- Database.
+- Authentication.
+- UI design system.
+- Navigation.
+
+### Sprint 2 — Market data
+- Provider architecture.
+- IDX universe.
+- Historical prices.
+- Data synchronization.
+- Data quality.
+
+### Sprint 3 — Portfolio
+- Portfolio management.
+- Transactions.
+- Holdings.
+- Cash.
+- Performance.
+
+### Sprint 4 — Research
+- Company profile.
+- Financial statements.
+- Ratios.
+- Valuation.
+- Screener.
+
+### Sprint 5 — Analytics
+- Technical charts.
+- Dividend.
+- Benchmark.
+- Risk.
+- Rebalancing.
+
+### Sprint 6 — Quantitative
+- Strategy builder.
+- Backtesting.
+- Performance metrics.
+- Walk-forward testing.
+
+### Sprint 7 — Reporting
+- Excel.
+- CSV.
+- PDF.
+- Research reports.
+
+### Sprint 8 — Intelligence
+- AI narrative.
+- Portfolio assistant.
+- Investment reports.
+
+### Sprint 9 — Production
+- Security.
+- Performance.
+- Backup.
+- Deployment.
+- Final QA.
+
+At the beginning of each sprint:
+
+1. Inspect the existing repository.
+2. Identify implemented features.
+3. Inspect database migrations.
+4. Review existing components.
+5. Avoid duplicating completed work.
+6. Create an implementation plan.
+
+At the end of each sprint:
+
+1. Run the application.
+2. Run tests.
+3. Fix errors.
+4. Verify database persistence.
+5. Verify UI functionality.
+6. Update technical documentation.
+7. Report completed and incomplete items.
+
+Do not claim a feature is implemented unless it has been tested.
+
+---
+
+## 27. REQUIRED PROJECT DELIVERABLES
+
+Deliver:
+
+1. Complete source code.
+2. Database migrations.
+3. Database schema documentation.
+4. API documentation.
+5. Provider integration documentation.
+6. Financial formula documentation.
+7. Backtesting methodology documentation.
+8. UI component library.
+9. Automated tests.
+10. Environment variable template.
+11. Deployment instructions.
+12. Backup and recovery instructions.
+13. User manual.
+14. Technical architecture documentation.
+
+### FINAL PRODUCT STANDARD
+
+WealthTerminal must feel and operate like a professional personal investment terminal.
+
+The most important priorities are:
+
+- Accurate financial accounting.
+- Reliable Indonesian stock market data.
+- Transparent data sourcing.
+- Institutional-style portfolio analytics.
+- Reproducible historical backtesting.
+- Professional user experience.
+- Secure personal financial data.
+- Low-cost infrastructure.
+
+Build the product as a real, working financial software system.
+
+Start with Sprint 1, implement it completely, test it, and then continue sequentially through the remaining sprints.
+
+Do not sacrifice financial correctness for visual appearance.
+
+Do not sacrifice security for free hosting.
+
+Do not sacrifice data integrity for automation.
+
+**The ultimate objective is a professional, reliable, personal investment intelligence platform focused on the Indonesian capital market.**

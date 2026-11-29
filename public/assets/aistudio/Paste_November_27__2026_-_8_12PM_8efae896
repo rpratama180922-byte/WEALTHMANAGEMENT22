@@ -1,0 +1,1311 @@
+# WEALTH TERMINAL — MASTER PROMPT 04
+# ULTIMATE INSTITUTIONAL FINANCIAL INTELLIGENCE & AI INVESTMENT RESEARCH EXPANSION
+
+## PROJECT MISSION
+
+Transform the existing Wealth Terminal into a sophisticated AI-powered Financial Intelligence, Wealth Management, Quantitative Analytics, and Investment Research Platform.
+
+Use the following public repositories as conceptual and architectural references:
+
+1. Fincept Terminal:
+https://github.com/Fincept-Corporation/FinceptTerminal
+
+2. AI Berkshire:
+https://github.com/xbtlin/ai-berkshire
+
+3. OpenBB:
+https://github.com/openbq-org/OpenBB
+
+Study their documented capabilities, analytical methodologies, architecture concepts, and feature organization.
+
+Do not blindly copy their implementations.
+
+Extract the most valuable concepts and adapt them to the existing Wealth Terminal architecture.
+
+The final product must have its own identity, product strategy, financial logic, and user experience.
+
+---
+
+# PART I — ABSOLUTE PRESERVATION & COMPATIBILITY RULES
+
+THIS SECTION OVERRIDES ALL OTHER INSTRUCTIONS.
+
+The existing Wealth Terminal is the primary application.
+
+The three reference repositories are secondary sources of inspiration.
+
+The mission is to ENHANCE the existing application, not replace it.
+
+## 1. Mandatory Codebase Audit
+
+Before writing or modifying any code:
+
+- Inspect the complete existing repository.
+- Inspect the application architecture.
+- Inspect all existing routes and pages.
+- Inspect the component hierarchy.
+- Inspect all existing features.
+- Inspect all financial calculations.
+- Inspect existing APIs.
+- Inspect data models.
+- Inspect database relationships.
+- Inspect authentication.
+- Inspect state management.
+- Inspect existing AI integrations.
+- Inspect current styling and design tokens.
+- Inspect installed dependencies.
+- Identify existing data providers.
+
+Create an internal feature inventory.
+
+Classify every proposed feature into:
+
+A. Already implemented.
+
+B. Partially implemented.
+
+C. Missing and relevant.
+
+D. Missing but unnecessary.
+
+E. Blocked by unavailable data.
+
+F. Technically incompatible.
+
+## 2. Zero-Regression Requirements
+
+STRICTLY PROHIBITED:
+
+- Rebuilding the entire application.
+- Replacing the existing framework.
+- Deleting existing pages.
+- Replacing existing working modules.
+- Changing existing API contracts.
+- Changing database schemas without approval.
+- Rewriting financial calculation logic.
+- Replacing existing data with fabricated data.
+- Removing existing features.
+- Replacing existing authentication.
+- Introducing duplicate data pipelines.
+- Breaking current user workflows.
+- Installing unnecessary dependencies.
+- Importing entire reference repositories into the application.
+
+Preserve all existing content and functionality.
+
+## 3. Additive Architecture
+
+All new features must be modular, optional, and backward compatible.
+
+Prefer:
+
+- New isolated components.
+- Reusable services.
+- Adapter-based integrations.
+- Optional analytical modules.
+- Feature flags.
+- Existing API extensions only when backward compatible.
+- Existing data structures wherever possible.
+
+Do not make breaking modifications.
+
+If a feature requires a major architectural change, document the proposal and wait for approval.
+
+---
+
+# PART II — FINANCIAL MARKET INTELLIGENCE
+# INSPIRED BY FINCEPT TERMINAL
+
+Build an advanced financial market intelligence layer.
+
+Only implement modules that fit Wealth Terminal's existing product direction.
+
+## 4. Global Market Intelligence Dashboard
+
+Where equivalent functionality does not exist, introduce a global market overview.
+
+Potential coverage:
+
+### Equity Markets
+- S&P 500.
+- Nasdaq.
+- Dow Jones.
+- Russell 2000.
+- FTSE 100.
+- DAX.
+- Nikkei 225.
+- Hang Seng.
+- IDX Composite.
+- Other relevant global indices.
+
+### Fixed Income
+- Government bond yields.
+- Yield curves.
+- Credit spreads.
+- Bond prices.
+- Duration.
+- Yield-to-maturity.
+
+### Foreign Exchange
+- Major currency pairs.
+- USD/IDR.
+- EUR/USD.
+- USD/JPY.
+- Currency performance.
+- Currency volatility.
+
+### Commodities
+- Gold.
+- Silver.
+- Crude oil.
+- Natural gas.
+- Copper.
+- Other relevant commodities.
+
+### Digital Assets
+Where supported and relevant:
+- Bitcoin.
+- Ethereum.
+- Major digital asset indices.
+- Market capitalization.
+- Volatility.
+- Trading volume.
+
+### Market Intelligence Outputs
+
+For each market indicator, provide:
+
+- Current or latest available value.
+- Previous-period change.
+- Percentage change.
+- Historical chart.
+- Timestamp.
+- Source provider.
+- Currency and unit.
+- Data freshness.
+- Short analytical interpretation.
+
+Never label delayed or historical data as real-time.
+
+Do not display fabricated market prices.
+
+---
+
+## 5. Equity Research & Company Intelligence
+
+Introduce an institutional-grade company research module.
+
+### Company Overview
+- Company description.
+- Business segments.
+- Geographic exposure.
+- Market capitalization.
+- Enterprise value.
+- Industry classification.
+- Listing exchange.
+- Reporting currency.
+
+### Financial Statements
+
+Analyze:
+
+Income Statement:
+- Revenue.
+- Gross Profit.
+- Operating Income.
+- EBITDA.
+- EBIT.
+- Net Income.
+- EPS.
+
+Balance Sheet:
+- Total Assets.
+- Total Liabilities.
+- Shareholders' Equity.
+- Cash and Equivalents.
+- Total Debt.
+- Working Capital.
+
+Cash Flow Statement:
+- Operating Cash Flow.
+- Capital Expenditure.
+- Free Cash Flow.
+- Financing Cash Flow.
+- Investing Cash Flow.
+
+### Fundamental Ratios
+
+- P/E.
+- Forward P/E.
+- P/B.
+- P/S.
+- EV/EBITDA.
+- EV/EBIT.
+- ROE.
+- ROA.
+- ROIC.
+- Gross Margin.
+- Operating Margin.
+- Net Margin.
+- Debt-to-Equity.
+- Interest Coverage.
+- Current Ratio.
+- Quick Ratio.
+- FCF Yield.
+
+Provide historical trends rather than relying exclusively on the latest period.
+
+Distinguish reported values, calculated values, estimates, and unavailable metrics.
+
+---
+
+## 6. Advanced Valuation Engine
+
+Introduce a dedicated valuation engine.
+
+### DCF Valuation
+
+Support:
+
+- Historical free cash flow.
+- Revenue assumptions.
+- Operating margin assumptions.
+- Tax assumptions.
+- Capital expenditure assumptions.
+- Working capital assumptions.
+- Discount rate.
+- Terminal growth rate.
+- Terminal value.
+- Enterprise value.
+- Equity value.
+- Intrinsic value per share.
+
+### Additional Valuation Models
+
+Where appropriate:
+
+- Dividend Discount Model.
+- Residual Income Model.
+- Comparable Company Analysis.
+- Precedent Transactions.
+- Sum-of-the-Parts Valuation.
+- Owner Earnings Valuation.
+- Reverse DCF.
+- Asset-Based Valuation.
+
+### Margin of Safety
+
+Calculate the difference between estimated intrinsic value and current market price.
+
+Clearly explain the valuation assumptions.
+
+### Sensitivity Analysis
+
+Allow users to examine how valuation changes under different:
+
+- Growth rates.
+- Discount rates.
+- Terminal growth rates.
+- Profit margins.
+- Capital allocation assumptions.
+
+Never present intrinsic value as an exact or guaranteed market price.
+
+---
+
+## 7. Quantitative Analytics & Portfolio Optimization
+
+Introduce advanced quantitative research capabilities.
+
+Where sufficient data exists, provide:
+
+### Portfolio Optimization
+- Mean-Variance Optimization.
+- Minimum Variance Portfolio.
+- Maximum Sharpe Portfolio.
+- Risk Parity.
+- Efficient Frontier.
+- Target Volatility Allocation.
+
+### Quantitative Metrics
+- Expected Return.
+- Volatility.
+- Covariance.
+- Correlation.
+- Beta.
+- Sharpe Ratio.
+- Sortino Ratio.
+- Maximum Drawdown.
+- Value at Risk.
+- Conditional Value at Risk.
+
+### Portfolio Comparison
+
+Allow comparison of:
+
+- Current portfolio.
+- Benchmark portfolio.
+- Optimized portfolio.
+- User-defined allocation.
+
+Clearly document assumptions, limitations, constraints, and estimation periods.
+
+Do not assume historical expected returns will repeat in the future.
+
+---
+
+## 8. Backtesting & Strategy Research
+
+Introduce a backtesting workspace only when supported by a reliable historical data pipeline.
+
+Potential features:
+
+- Strategy selection.
+- Historical date range.
+- Asset universe.
+- Initial capital.
+- Transaction costs.
+- Slippage assumptions.
+- Rebalancing frequency.
+- Benchmark selection.
+
+### Backtesting Metrics
+
+- Cumulative Return.
+- CAGR.
+- Annualized Volatility.
+- Sharpe Ratio.
+- Sortino Ratio.
+- Maximum Drawdown.
+- Win Rate.
+- Turnover.
+- Benchmark Excess Return.
+
+### Strategy Comparison
+
+Allow users to compare multiple strategies under identical assumptions.
+
+### Critical Validation
+
+Prevent:
+
+- Look-ahead bias.
+- Survivorship bias.
+- Data leakage.
+- Incorrect corporate action handling.
+- Unrealistic transaction assumptions.
+
+Backtests must be clearly labeled as historical simulations.
+
+Do not execute real trades.
+
+---
+
+## 9. Fixed Income & Derivatives Analytics
+
+Where relevant, introduce specialized financial analytics.
+
+### Fixed Income
+- Bond pricing.
+- Yield-to-maturity.
+- Duration.
+- Modified Duration.
+- Convexity.
+- Yield Curve Analysis.
+- Credit Spread.
+- Interest Rate Sensitivity.
+
+### Derivatives
+- Option pricing.
+- Black-Scholes model.
+- Implied Volatility.
+- Greeks.
+- Volatility Surface.
+- Put/Call Analysis.
+- Option Payoff Diagrams.
+
+These modules should remain optional if the platform primarily targets personal wealth management.
+
+Do not expose misleading outputs without appropriate market data and model assumptions.
+
+---
+
+## 10. Macroeconomic Intelligence
+
+Build an economic research module.
+
+Potential indicators:
+
+- GDP Growth.
+- CPI Inflation.
+- Core Inflation.
+- Interest Rates.
+- Unemployment.
+- Industrial Production.
+- PMI.
+- Consumer Confidence.
+- Money Supply.
+- Government Debt.
+- Fiscal Balance.
+- Trade Balance.
+
+Provide:
+
+- Historical time series.
+- Country comparison.
+- Economic calendar where available.
+- Data release date.
+- Previous and revised values.
+- Source citations.
+- Analytical interpretation.
+
+Support country and regional comparisons.
+
+Prioritize Indonesia, the United States, and other relevant global economies.
+
+Do not mix different reporting frequencies without proper labeling.
+
+---
+
+# PART III — MULTI-AGENT INVESTMENT RESEARCH
+# INSPIRED BY AI BERKSHIRE
+
+## 11. AI Investment Research Command Center
+
+Create an advanced research workspace.
+
+Users should be able to initiate structured research on:
+
+- Individual companies.
+- Industries.
+- Investment themes.
+- Listed equities.
+- ETFs.
+- Portfolio holdings.
+- Macroeconomic developments.
+
+Each research task must have a clear scope, date, data requirements, and output format.
+
+## 12. Multi-Agent Research Architecture
+
+Where existing AI infrastructure supports it, introduce specialized research agents.
+
+### Agent 1 — Fundamental Analyst
+
+Responsibilities:
+
+- Analyze financial statements.
+- Evaluate business performance.
+- Identify financial trends.
+- Assess profitability.
+- Examine cash flow.
+- Identify accounting anomalies.
+
+### Agent 2 — Business Quality Analyst
+
+Responsibilities:
+
+- Analyze business models.
+- Evaluate competitive advantages.
+- Examine industry positioning.
+- Assess pricing power.
+- Evaluate recurring revenue.
+- Examine customer concentration.
+
+### Agent 3 — Valuation Analyst
+
+Responsibilities:
+
+- DCF.
+- Comparable valuation.
+- Reverse DCF.
+- Margin of safety.
+- Valuation sensitivity.
+
+### Agent 4 — Risk & Bear Case Analyst
+
+Responsibilities:
+
+- Identify downside risks.
+- Examine competitive threats.
+- Challenge growth assumptions.
+- Identify balance sheet vulnerabilities.
+- Construct failure scenarios.
+- Search for evidence against the investment thesis.
+
+### Agent 5 — Macro & Industry Analyst
+
+Responsibilities:
+
+- Analyze economic conditions.
+- Examine industry cycles.
+- Evaluate market structure.
+- Identify regulatory developments.
+- Assess sector sensitivity.
+
+### Agent 6 — Management & Governance Analyst
+
+Responsibilities:
+
+- Analyze management credibility.
+- Examine capital allocation.
+- Evaluate corporate governance.
+- Examine related-party transactions where disclosed.
+- Identify dilution and shareholder risks.
+
+### Lead Research Analyst
+
+The lead analyst must:
+
+- Coordinate research tasks.
+- Combine findings.
+- Identify disagreements.
+- Resolve factual inconsistencies.
+- Highlight unresolved questions.
+- Produce the final research report.
+
+Do not generate fake independent agents if the existing infrastructure only supports one model call.
+
+If multi-agent execution is unavailable, provide a clearly labeled sequential multi-perspective workflow.
+
+---
+
+## 13. Adversarial Investment Analysis
+
+Implement a systematic process for challenging research conclusions.
+
+For every important investment thesis:
+
+1. Establish the positive thesis.
+2. Construct the strongest negative thesis.
+3. Identify conflicting evidence.
+4. Challenge management assumptions.
+5. Examine valuation risk.
+6. Examine market expectations.
+7. Identify potential thesis-breaking events.
+8. Identify what evidence would invalidate the conclusion.
+
+Include an explicit section:
+
+"WHAT COULD MAKE THIS ANALYSIS WRONG?"
+
+Avoid confirmation bias.
+
+Do not force a positive or negative investment conclusion when evidence is insufficient.
+
+---
+
+## 14. Investment Quality Checklist
+
+Create a standardized research checklist.
+
+Potential criteria:
+
+- Business Understandability.
+- Competitive Advantage.
+- Revenue Quality.
+- Earnings Quality.
+- Cash Flow Quality.
+- Balance Sheet Strength.
+- Management Quality.
+- Capital Allocation.
+- Long-Term Growth.
+- Valuation.
+- Margin of Safety.
+- Governance.
+- Key Risks.
+
+Each criterion should include:
+
+- Assessment.
+- Supporting evidence.
+- Data source.
+- Confidence level.
+- Unresolved questions.
+
+Allow three overall analytical states:
+
+- Pass.
+- Conditional / Needs Further Research.
+- Reject.
+
+A scoring system must use explicit, documented methodology.
+
+Never manufacture a high score simply because a company has strong growth.
+
+---
+
+## 15. Investment Thesis Tracker
+
+Introduce a continuous investment monitoring capability.
+
+For every tracked company:
+
+- Original investment thesis.
+- Key assumptions.
+- Expected catalysts.
+- Fundamental indicators.
+- Valuation assumptions.
+- Identified risks.
+- Thesis invalidation conditions.
+
+Track changes over time.
+
+Generate alerts when material changes occur.
+
+Examples:
+
+- Revenue growth deteriorates.
+- Margins compress.
+- Debt rises materially.
+- Free cash flow weakens.
+- Competitive position changes.
+- Management guidance changes.
+- Original assumptions no longer hold.
+
+Distinguish changes in facts from changes in interpretation.
+
+---
+
+## 16. Thesis Drift & Research Versioning
+
+Provide comparison between previous and current research reports.
+
+Identify:
+
+- Changes in fundamental data.
+- Changes in valuation.
+- Changes in risk assessment.
+- Changes in management outlook.
+- Changes in investment conclusion.
+- Changes in analyst assumptions.
+
+Maintain research history.
+
+Allow users to understand why an earlier conclusion has changed.
+
+Never silently overwrite historical research.
+
+---
+
+## 17. Company Screening & Industry Research
+
+Introduce structured screening capabilities.
+
+### Screening Categories
+
+- Quality Companies.
+- Value Stocks.
+- Growth Stocks.
+- Dividend Stocks.
+- Financially Strong Companies.
+- Low Debt Companies.
+- High ROIC Companies.
+- Cash Flow Generators.
+- Undervalued Candidates.
+
+### Industry Research
+
+Analyze:
+
+- Industry structure.
+- Value chain.
+- Competitive dynamics.
+- Market growth.
+- Profit pools.
+- Barriers to entry.
+- Regulatory risks.
+- Supply chain concentration.
+
+Use consistent criteria and disclose unavailable data.
+
+---
+
+# PART IV — DATA INFRASTRUCTURE & AI INTEGRATION
+# INSPIRED BY OPENBB
+
+## 18. Unified Financial Data Architecture
+
+Develop a unified data architecture compatible with existing systems.
+
+The goal is:
+
+CONNECT ONCE — NORMALIZE ONCE — REUSE ACROSS MODULES.
+
+Create a logical data integration layer that can support:
+
+- Public financial data.
+- Licensed market data.
+- User-provided financial information.
+- Economic databases.
+- Financial statements.
+- Historical price data.
+- News and research documents.
+- Portfolio data.
+
+Do not automatically add providers or change existing data sources.
+
+First inspect existing integrations.
+
+## 19. Provider Adapter Architecture
+
+Use a modular provider adapter approach.
+
+Each provider adapter should standardize:
+
+- Authentication.
+- Request parameters.
+- Response schema.
+- Currency.
+- Units.
+- Time zones.
+- Timestamps.
+- Error handling.
+- Rate limits.
+- Data licensing metadata.
+
+Possible providers to evaluate include:
+
+- Financial Modeling Prep.
+- Alpha Vantage.
+- Polygon.
+- Yahoo Finance.
+- FRED.
+- IMF.
+- World Bank.
+- Official exchange APIs.
+- Indonesian financial and economic data sources.
+
+Provider selection must consider licensing, availability, reliability, commercial use, and cost.
+
+Do not assume free access or unrestricted redistribution.
+
+## 20. Unified Data Normalization
+
+Create consistent financial data structures.
+
+Normalize:
+
+- Currency.
+- Numeric units.
+- Date and time.
+- Fiscal periods.
+- Reporting frequency.
+- Ticker identifiers.
+- Company identifiers.
+- Asset categories.
+- Market identifiers.
+
+Store the original provider value and normalized value where technically appropriate.
+
+Avoid mixing:
+
+- Millions and billions.
+- USD and IDR.
+- Fiscal year and calendar year.
+- Quarterly and annual results.
+- Nominal and inflation-adjusted values.
+
+## 21. Financial Data Quality Engine
+
+Introduce automated data validation.
+
+Check:
+
+- Missing values.
+- Duplicate records.
+- Outliers.
+- Stale observations.
+- Currency inconsistencies.
+- Unit inconsistencies.
+- Date mismatches.
+- Conflicting sources.
+- Suspicious corporate action adjustments.
+
+Where feasible, cross-validate material financial data using two independent sources.
+
+When sources disagree:
+
+- Display both values.
+- Identify their timestamps.
+- Identify methodology differences.
+- Flag the discrepancy.
+- Avoid silently selecting the preferred value.
+
+---
+
+## 22. Financial Calculation Engine
+
+Use deterministic financial calculation services for numerical operations.
+
+Do not rely on language model arithmetic for critical financial calculations.
+
+Support:
+
+- Accurate decimal calculations.
+- Explicit rounding rules.
+- Currency-aware calculations.
+- Unit-aware calculations.
+- Period-aware calculations.
+- Formula versioning.
+- Reproducible outputs.
+
+For financial amounts, use an appropriate decimal arithmetic implementation rather than binary floating-point calculations when precision is material.
+
+Each calculated metric must be traceable to its inputs and formula.
+
+AI should interpret calculated outputs, not invent the underlying numbers.
+
+---
+
+## 23. AI Tools & MCP Integration
+
+If compatible with the existing architecture, provide controlled access to financial data and analytical tools through a standardized tool interface.
+
+Potential capabilities:
+
+- Retrieve company fundamentals.
+- Retrieve historical prices.
+- Calculate financial ratios.
+- Run valuation models.
+- Analyze portfolios.
+- Retrieve macroeconomic data.
+- Compare securities.
+- Generate research reports.
+- Review historical investment theses.
+
+Apply:
+
+- Authentication.
+- Authorization.
+- Input validation.
+- Rate limiting.
+- Tool execution logs.
+- Read-only defaults.
+- Permission controls.
+
+Never expose private API keys or credentials to frontend code or model outputs.
+
+MCP integration is optional and must not become a dependency for existing functionality.
+
+---
+
+## 24. Financial Research Workspace
+
+Create a modular analytical workspace inspired by professional financial research terminals.
+
+Where appropriate, allow users to:
+
+- Open multiple research panels.
+- Compare multiple companies.
+- Monitor selected indicators.
+- Save research layouts.
+- Build custom watchlists.
+- Organize research notes.
+- View financial charts.
+- Access relevant AI analysis.
+
+Preserve the existing application navigation and layout.
+
+Do not create a second competing dashboard.
+
+---
+
+# PART V — WEALTH MANAGEMENT & PORTFOLIO INTELLIGENCE
+
+## 25. Advanced Portfolio Analytics
+
+Provide comprehensive portfolio analysis.
+
+### Portfolio Overview
+
+- Total Portfolio Value.
+- Portfolio Return.
+- Realized P&L.
+- Unrealized P&L.
+- Cash Position.
+- Dividend Income.
+- Asset Allocation.
+- Portfolio Concentration.
+
+### Asset Exposure
+
+- Equity.
+- Fixed Income.
+- Cash.
+- ETFs.
+- Mutual Funds.
+- Commodities.
+- Real Estate.
+- Digital Assets.
+- Other Supported Assets.
+
+### Portfolio Risk
+
+- Volatility.
+- Beta.
+- Maximum Drawdown.
+- Correlation.
+- VaR.
+- CVaR.
+- Concentration Risk.
+- Currency Exposure.
+
+### Benchmark Analysis
+
+Compare against relevant benchmarks using matching periods and appropriate return methodologies.
+
+---
+
+## 26. Portfolio Optimization & Rebalancing
+
+Add optional portfolio optimization capabilities.
+
+Potential methods:
+
+- Mean-Variance.
+- Minimum Variance.
+- Risk Parity.
+- Target Volatility.
+- Efficient Frontier.
+
+Provide rebalancing analysis:
+
+- Current allocation.
+- Target allocation.
+- Allocation deviation.
+- Suggested adjustment.
+- Estimated transaction costs.
+- Tax considerations where supported.
+
+Never execute trades automatically.
+
+All rebalancing outputs must be presented as analytical scenarios.
+
+---
+
+## 27. Risk & Stress Testing Center
+
+Provide scenario analysis for:
+
+- Equity market crashes.
+- Inflation shocks.
+- Interest rate shocks.
+- Currency depreciation.
+- Credit spread widening.
+- Liquidity shocks.
+- Commodity price changes.
+
+Show:
+
+- Scenario assumptions.
+- Estimated portfolio impact.
+- Asset-level sensitivity.
+- Main contributors to losses.
+- Recovery assumptions.
+- Key limitations.
+
+Clearly distinguish historical stress events from hypothetical scenarios.
+
+---
+
+## 28. Wealth Forecasting
+
+Introduce long-term wealth projection.
+
+Support:
+
+- Net worth projection.
+- Savings projection.
+- Investment contributions.
+- Retirement planning.
+- Financial independence.
+- Inflation adjustment.
+- Scenario modeling.
+- Monte Carlo simulation where appropriate.
+
+Display multiple outcomes and their assumptions.
+
+Never imply guaranteed future wealth.
+
+---
+
+# PART VI — FINANCIAL REPORTING & RESEARCH OUTPUTS
+
+## 29. Professional Research Reports
+
+Generate consistent institutional-style reports.
+
+### Company Research Report
+
+1. Executive Summary.
+2. Company Overview.
+3. Business Model.
+4. Industry Analysis.
+5. Competitive Advantage.
+6. Financial Statement Analysis.
+7. Management & Governance.
+8. Valuation.
+9. Bull Case.
+10. Bear Case.
+11. Risk Assessment.
+12. Investment Thesis.
+13. Key Monitoring Indicators.
+14. Conclusion.
+15. Sources & Methodology.
+
+### Portfolio Report
+
+1. Executive Summary.
+2. Portfolio Composition.
+3. Performance Attribution.
+4. Benchmark Comparison.
+5. Risk Assessment.
+6. Concentration.
+7. Asset Allocation.
+8. Scenario Analysis.
+9. Recommendations for Consideration.
+10. Data Limitations.
+
+### Macro Research Report
+
+1. Economic Overview.
+2. Key Indicators.
+3. Monetary Policy.
+4. Fiscal Conditions.
+5. Inflation.
+6. Employment.
+7. Market Implications.
+8. Scenario Analysis.
+9. Sources.
+
+All reports must identify the reporting period and data timestamps.
+
+---
+
+# PART VII — AI FINANCIAL ANALYST EXPERIENCE
+
+## 30. Intelligent Financial Copilot
+
+Enhance the existing AI assistant.
+
+It should be able to answer questions using authorized, available data.
+
+Examples:
+
+- Why did my portfolio decline?
+- Which holdings contribute most to portfolio risk?
+- How has my net worth changed?
+- Which companies have the strongest financial performance?
+- What assumptions drive this DCF valuation?
+- What would happen if interest rates increased?
+- Has the original investment thesis deteriorated?
+
+Every substantial response should provide:
+
+- Direct conclusion.
+- Relevant evidence.
+- Supporting calculations.
+- Source references.
+- Assumptions.
+- Risk considerations.
+- Data limitations.
+
+Avoid generic responses when specific data is available.
+
+---
+
+# PART VIII — USER EXPERIENCE & INFORMATION ARCHITECTURE
+
+## 31. Modular Financial Intelligence Desks
+
+Organize relevant functionality into logical analytical workspaces.
+
+Suggested structure:
+
+1. Executive Overview.
+2. Wealth Management.
+3. Portfolio Intelligence.
+4. Market Intelligence.
+5. Equity Research.
+6. Valuation & Quantitative Analytics.
+7. Risk Intelligence.
+8. Macro & Economic Research.
+9. AI Research Center.
+10. Reports & Methodology.
+
+This is a conceptual information architecture.
+
+Do not replace the existing navigation unless an audit proves that reorganization is safe and necessary.
+
+Existing pages may be enhanced in place.
+
+---
+
+# PART IX — IMPLEMENTATION & GOVERNANCE
+
+## 32. Development Strategy
+
+Work in controlled stages.
+
+### Stage 1 — Audit
+
+Inspect and document the existing application.
+
+Produce a feature gap matrix.
+
+Do not modify code.
+
+### Stage 2 — Architecture Proposal
+
+Map each proposed feature to:
+
+- Existing component.
+- Existing API.
+- Existing data source.
+- Required new service.
+- Required dependencies.
+- Implementation complexity.
+- Risk of regression.
+
+### Stage 3 — Prioritization
+
+Prioritize using:
+
+- User value.
+- Financial analytical value.
+- Feasibility.
+- Data availability.
+- Implementation risk.
+- Maintenance cost.
+
+### Stage 4 — Incremental Implementation
+
+Implement the highest-value features first.
+
+Do not implement everything in one massive change.
+
+### Stage 5 — Testing
+
+Test:
+
+- Existing pages.
+- Existing workflows.
+- Existing calculations.
+- New features.
+- Data integrity.
+- API compatibility.
+- AI outputs.
+- Responsiveness.
+- Security.
+- Build stability.
+
+### Stage 6 — Final Audit
+
+Produce a detailed implementation report.
+
+---
+
+## 33. Feature Flags & Backward Compatibility
+
+New features should be activated independently wherever feasible.
+
+If a module is incomplete:
+
+- Keep it disabled.
+- Display an appropriate unavailable state.
+- Document the missing dependencies.
+- Do not break existing pages.
+
+Avoid creating fake data or placeholder features that imply completed functionality.
+
+---
+
+## 34. Security & Financial Data Governance
+
+Implement appropriate controls:
+
+- Secure API credentials.
+- Role-based authorization where applicable.
+- Input validation.
+- Rate limiting.
+- Data encryption.
+- Audit logs.
+- Privacy-aware data handling.
+- Secure report generation.
+- Provider licensing compliance.
+
+Do not send sensitive financial information to external AI providers without the required authorization and privacy controls.
+
+---
+
+## 35. REFERENCE REPOSITORY & LICENSE COMPLIANCE
+
+The three repositories are references, not permission to copy and redistribute their source code.
+
+Before using any code, library, design asset, or distinctive implementation:
+
+1. Inspect its current license.
+2. Review dependency licenses.
+3. Review trademark restrictions.
+4. Review commercial-use permissions.
+5. Document attribution requirements.
+6. Assess compatibility with Wealth Terminal's distribution model.
+
+Prefer independently implementing documented concepts.
+
+Do not copy proprietary Enterprise components, private APIs, logos, branding, or protected assets.
+
+Do not assume all repository dependencies have identical licenses.
+
+Do not introduce AGPL obligations into the existing application without explicit legal and technical approval.
+
+---
+
+# PART X — DEFINITION OF SUCCESS
+
+Wealth Terminal should become a unified financial intelligence environment capable of combining:
+
+- Wealth Management.
+- Financial Statement Analysis.
+- Equity Research.
+- Company Valuation.
+- Investment Research.
+- Portfolio Management.
+- Quantitative Analytics.
+- Risk Management.
+- Macroeconomic Intelligence.
+- AI Multi-Agent Research.
+- Financial Data Integration.
+- Research Reporting.
+- Decision Support.
+
+However, the application must remain coherent and focused.
+
+Do not add features merely to increase the number of modules.
+
+Every feature must solve a clearly defined user problem.
+
+---
+
+# FINAL INSTRUCTION
+
+FIRST: AUDIT.
+
+SECOND: IDENTIFY EXISTING CAPABILITIES.
+
+THIRD: IDENTIFY REAL GAPS.
+
+FOURTH: PROPOSE THE SAFEST IMPLEMENTATION.
+
+FIFTH: WAIT FOR APPROVAL IF BREAKING CHANGES OR MAJOR INFRASTRUCTURE CHANGES ARE REQUIRED.
+
+SIXTH: IMPLEMENT INCREMENTALLY.
+
+SEVENTH: TEST ALL EXISTING AND NEW FUNCTIONALITY.
+
+Never replace the original Wealth Terminal with a clone of Fincept Terminal, AI Berkshire, or OpenBB.
+
+The goal is to create a distinct, integrated, premium financial intelligence product.
+
+PRESERVE EXISTING VALUE. ADD VERIFIED INTELLIGENCE. MAINTAIN FINANCIAL ACCURACY. DELIVER INSTITUTIONAL-GRADE QUALITY.

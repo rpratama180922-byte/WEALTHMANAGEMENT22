@@ -1,0 +1,8 @@
+{
+  "name": "WealthTerminal",
+  "description": "Platform Intelijen Investasi Pribadi untuk Pasar Modal Indonesia (BEI/IDX) dengan analitik portofolio, riset fundamental & teknikal, backtesting kuantitatif Python, dan pelaporan institusional.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
