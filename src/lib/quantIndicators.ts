@@ -436,11 +436,11 @@ export function computeSupertrend(
     const basicLower = hl2 - multiplier * a;
 
     const prevClose = i > 0 ? bars[i - 1].close : bars[i].close;
-    const finalUpper =
+    const finalUpper: number =
       prevFinalUpper === null || basicUpper < prevFinalUpper || prevClose > prevFinalUpper
         ? basicUpper
         : prevFinalUpper;
-    const finalLower =
+    const finalLower: number =
       prevFinalLower === null || basicLower > prevFinalLower || prevClose < prevFinalLower
         ? basicLower
         : prevFinalLower;
