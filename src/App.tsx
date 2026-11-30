@@ -5,6 +5,7 @@ import { TerminalShell } from './components/layout/TerminalShell.tsx';
 import { TableSkeleton } from './components/ui/TerminalPrimitives.tsx';
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage.tsx').then((m) => ({ default: m.DashboardPage })));
+const QuantResearchPage = lazy(() => import('./pages/QuantResearchPage.tsx').then((m) => ({ default: m.QuantResearchPage })));
 const PortfolioListPage = lazy(() => import('./pages/PortfolioPages.tsx').then((m) => ({ default: m.PortfolioListPage })));
 const PortfolioDetailPage = lazy(() => import('./pages/PortfolioPages.tsx').then((m) => ({ default: m.PortfolioDetailPage })));
 const HoldingsPage = lazy(() => import('./pages/PortfolioPages.tsx').then((m) => ({ default: m.HoldingsPage })));
@@ -91,6 +92,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
                 <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/quant" element={<QuantResearchPage />} />
                 <Route path="/portfolio" element={<PortfolioListPage />} />
                 <Route path="/portfolio/:id" element={<PortfolioDetailPage />} />
                 <Route path="/holdings" element={<HoldingsPage />} />

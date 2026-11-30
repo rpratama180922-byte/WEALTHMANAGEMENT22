@@ -9,6 +9,7 @@ import { healthRouter } from './src/server/routes/health.ts';
 import { marketRouter } from './src/server/routes/market.ts';
 import { portfolioRouter } from './src/server/routes/portfolio.ts';
 import { quantRouter, warmDailyBriefCache } from './src/server/routes/quant.ts';
+import { quantMarketDataRouter } from './src/server/routes/quantMarketData.ts';
 import { ensureLivePricesFresh } from './src/services/marketData/syncService.ts';
 import { registerNotificationSocketServer } from './src/server/services/portfolioAlertEngine.ts';
 
@@ -29,6 +30,7 @@ async function startServer() {
   app.use('/api/market', marketRouter);
   app.use('/api', portfolioRouter);
   app.use('/api', quantRouter);
+  app.use('/api/quant', quantMarketDataRouter);
 
   // Structured JSON 404 for unknown API routes
   app.use('/api/*', (_req, res) => {

@@ -171,10 +171,16 @@ def score_asset(
     asset: Dict[str, Any],
     price_history: List[float],
     custom_weights: Dict[str, float],
+    as_of_date: Optional[str] = None,
 ) -> Optional[float]:
     if len(price_history) < 2:
         return None
-    fund = asset.get("fundamentals") or {}
+    available = [
+        item for item in (asset.get("fundamentalsHistory") or [])
+        if as_of_date and item.get("availableDate") and item["availableDate"] <= as_of_date
+    ]
+    latest = max(available, key=lambda item: item["availableDate"], default=None)
+    fund = (latest.get("values") or {}) if latest else {}
     per = fund.get("per")
     pbv = fund.get("pbv")
     roe = fund.get("roePct")
@@ -419,10 +425,18 @@ def run_backtest(payload: Dict[str, Any]) -> Dict[str, Any]:
                 px = last_known_price[sym]
                 if px <= 0:
                     continue
-                sc = score_asset(strategy_type, a, rolling_closes[sym], custom_weights)
+                # Generate signals from data known before today's closing execution price.
+                known_closes = rolling_closes[sym][:-1]
+                sc = score_asset(
+                    strategy_type,
+                    a,
+                    known_closes,
+                    custom_weights,
+                    as_of_date=prev_date,
+                )
                 if sc is not None:
                     # Estimate inverse vol for INV_VOL sizing
-                    hist = rolling_closes[sym][-21:]
+                    hist = known_closes[-21:]
                     vol = 0.02
                     if len(hist) >= 5:
                         rets = [(hist[k] / hist[k - 1] - 1.0) for k in range(1, len(hist)) if hist[k - 1] > 0]

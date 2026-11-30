@@ -17,6 +17,7 @@ import {
   fxRates,
   financialPeriods,
   financialRatios,
+  financialStatements,
   dividends,
   backtestRuns,
   backtestMetrics,
@@ -124,7 +125,7 @@ function executePythonBacktest(payload: unknown): Promise<Record<string, unknown
   });
 }
 
-quantRouter.post('/backtest/run', optionalAuth, async (req: AuthRequest, res) => {
+quantRouter.post('/backtest/run', requireAuth, async (req: AuthRequest, res) => {
   try {
     await ensureMarketMasterSeeded();
     const parsed = runBacktestSchema.safeParse(req.body);
@@ -143,12 +144,51 @@ quantRouter.post('/backtest/run', optionalAuth, async (req: AuthRequest, res) =>
     const metaRows = await db.select().from(assetMetadata);
     const metaMap = new Map(metaRows.map((m) => [m.assetId, m]));
 
-    const periods = await db.select().from(financialPeriods).orderBy(desc(financialPeriods.fiscalYear));
-    const latestPeriod = periods[0];
-    const ratioRows = latestPeriod
-      ? await db.select().from(financialRatios).where(eq(financialRatios.periodId, latestPeriod.id))
-      : [];
-    const ratioMap = new Map(ratioRows.map((r) => [r.assetId, r]));
+    const [ratioRows, statementRows] = await Promise.all([
+      db
+        .select({
+          ratio: financialRatios,
+        })
+        .from(financialRatios)
+        .innerJoin(financialPeriods, eq(financialRatios.periodId, financialPeriods.id))
+        .orderBy(asc(financialPeriods.periodEndDate)),
+      db
+        .select({
+          assetId: financialStatements.assetId,
+          periodId: financialStatements.periodId,
+          publicationDate: financialStatements.publicationDate,
+        })
+        .from(financialStatements),
+    ]);
+    const publicationByAssetPeriod = new Map<string, string>();
+    for (const statement of statementRows) {
+      const key = `${statement.assetId}:${statement.periodId}`;
+      const previous = publicationByAssetPeriod.get(key);
+      if (!previous || statement.publicationDate > previous) {
+        publicationByAssetPeriod.set(key, statement.publicationDate);
+      }
+    }
+    const fundamentalsHistoryByAsset = new Map<
+      string,
+      Array<{ availableDate: string; values: Record<string, number | null> }>
+    >();
+    for (const { ratio } of ratioRows) {
+      const availableDate = publicationByAssetPeriod.get(`${ratio.assetId}:${ratio.periodId}`);
+      if (!availableDate) continue;
+      const history = fundamentalsHistoryByAsset.get(ratio.assetId) ?? [];
+      history.push({
+        availableDate,
+        values: {
+          per: ratio.per === null ? null : Number(ratio.per),
+          pbv: ratio.pbv === null ? null : Number(ratio.pbv),
+          roePct: ratio.roePct === null ? null : Number(ratio.roePct),
+          dividendYieldPct: ratio.dividendYieldPct === null ? null : Number(ratio.dividendYieldPct),
+          netMarginPct: ratio.netMarginPct === null ? null : Number(ratio.netMarginPct),
+          der: ratio.der === null ? null : Number(ratio.der),
+        },
+      });
+      fundamentalsHistoryByAsset.set(ratio.assetId, history);
+    }
 
     const divRows = await db.select().from(dividends);
     const divByAsset = new Map<string, Array<{ exDate: string; dps: number }>>();
@@ -184,7 +224,6 @@ quantRouter.post('/backtest/run', optionalAuth, async (req: AuthRequest, res) =>
     }
 
     const pythonAssets = filteredAssets.map((a) => {
-      const rat = ratioMap.get(a.id);
       const meta = metaMap.get(a.id);
       const histIdx = (meta?.extra as { historicalIndices?: Array<{ index: string; from: string; to: string | null }> } | null)
         ?.historicalIndices ?? [];
@@ -195,16 +234,7 @@ quantRouter.post('/backtest/run', optionalAuth, async (req: AuthRequest, res) =>
         delistingDate: a.delistingDate,
         indicesMembership: a.indicesMembership ?? [],
         historicalIndices: histIdx,
-        fundamentals: rat
-          ? {
-              per: rat.per ? Number(rat.per) : null,
-              pbv: rat.pbv ? Number(rat.pbv) : null,
-              roePct: rat.roePct ? Number(rat.roePct) : null,
-              dividendYieldPct: rat.dividendYieldPct ? Number(rat.dividendYieldPct) : null,
-              netMarginPct: rat.netMarginPct ? Number(rat.netMarginPct) : null,
-              der: rat.der ? Number(rat.der) : null,
-            }
-          : {},
+        fundamentalsHistory: fundamentalsHistoryByAsset.get(a.id) ?? [],
         dividends: divByAsset.get(a.id) ?? [],
         prices: pricesByAsset.get(a.id) ?? [],
       };

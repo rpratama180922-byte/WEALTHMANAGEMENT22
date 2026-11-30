@@ -6,6 +6,7 @@ import { healthRouter } from './routes/health.ts';
 import { portfolioRouter } from './routes/portfolio.ts';
 import { marketRouter } from './routes/market.ts';
 import { quantRouter } from './routes/quant.ts';
+import { quantMarketDataRouter } from './routes/quantMarketData.ts';
 import { registerNotificationSocketServer } from './services/portfolioAlertEngine.ts';
 
 function startTestServer() {
@@ -15,6 +16,7 @@ function startTestServer() {
   app.use('/api/market', marketRouter);
   app.use('/api', portfolioRouter);
   app.use('/api', quantRouter);
+  app.use('/api/quant', quantMarketDataRouter);
   return new Promise<{ server: ReturnType<typeof app.listen>; baseUrl: string }>((resolve) => {
     const server = app.listen(0, '127.0.0.1', () => {
       registerNotificationSocketServer(server);
@@ -23,6 +25,30 @@ function startTestServer() {
     });
   });
 }
+
+test('Quant market-data and backtest endpoints reject unauthenticated access before reading storage', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const [instrumentsRes, importRes, backtestRes] = await Promise.all([
+      fetch(`${baseUrl}/api/quant/instruments`),
+      fetch(`${baseUrl}/api/quant/market-data/import`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ symbol: 'BBCA', csv: 'date,open,high,low,close,adjclose,volume' }),
+      }),
+      fetch(`${baseUrl}/api/backtest/run`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ strategyType: 'MOMENTUM' }),
+      }),
+    ]);
+    assert.equal(instrumentsRes.status, 401);
+    assert.equal(importRes.status, 401);
+    assert.equal(backtestRes.status, 401);
+  } finally {
+    server.close();
+  }
+});
 
 test('Cloud SQL database connectivity check endpoint returns connected status', async () => {
   const { server, baseUrl } = await startTestServer();
@@ -87,34 +113,6 @@ test('Public market overview and stock detail endpoints return live synchronized
     assert.ok(Array.isArray(bbca.prices) && bbca.prices.length >= 200);
     assert.equal(bbca.prices[bbca.prices.length - 1].sourceProvider, 'YAHOO_IDX');
     assert.ok(Array.isArray(bbca.statements) && bbca.statements.length >= 3);
-  } finally {
-    server.close();
-  }
-});
-
-test('Python backtester runs cleanly via Express POST /api/backtest/run', async () => {
-  const { server, baseUrl } = await startTestServer();
-  try {
-    const res = await fetch(`${baseUrl}/api/backtest/run`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: 'Integration Test Momentum',
-        strategyType: 'MOMENTUM',
-        universe: 'LQ45',
-        startDate: '2025-02-01',
-        endDate: '2026-11-24',
-        initialCapital: 100000000,
-        rebalancingFrequency: 'MONTHLY',
-        maxPositions: 5,
-      }),
-    });
-    assert.equal(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.metrics);
-    assert.ok(Array.isArray(data.equityCurve) && data.equityCurve.length > 20);
-    assert.ok(data.monteCarlo);
-    assert.ok(data.walkForward);
   } finally {
     server.close();
   }

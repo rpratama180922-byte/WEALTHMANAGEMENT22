@@ -79,6 +79,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Riset & Kuantitatif',
     items: [
+      { to: '/quant', label: 'Quant Dashboard', icon: CandlestickChart },
       { to: '/research', label: 'Riset & AI', icon: Sparkles },
       { to: '/valuation', label: 'Lab Valuasi', icon: Calculator },
       { to: '/technical', label: 'Analisis Teknikal', icon: CandlestickChart },
