@@ -238,7 +238,7 @@ export function TerminalShell({ children }: { children: React.ReactNode }) {
       <aside
         className={`print:hidden fixed lg:sticky top-0 left-0 z-50 h-[100dvh] flex flex-col bg-white dark:bg-[#10131C] border-r border-[#E2E7F0] dark:border-[#232A3B] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] wt-safe-top wt-safe-bottom ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        } ${collapsed ? 'w-[68px]' : 'w-[244px]'} shrink-0`}
+        } ${collapsed ? 'w-[68px]' : 'w-[220px]'} shrink-0`}
         aria-label="Navigasi Utama"
       >
         {/* Brand Header */}

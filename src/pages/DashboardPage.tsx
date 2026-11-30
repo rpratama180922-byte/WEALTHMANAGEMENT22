@@ -546,10 +546,13 @@ export function DashboardPage() {
   const periodPerfPct = periodStartIdx > 0 ? ((periodEndIdx - periodStartIdx) / periodStartIdx) * 100 : 0;
 
   return (
-    <div className="space-y-3.5 sm:space-y-4">
+    <div className="wt-reference-dashboard space-y-3 sm:space-y-3.5">
       {/* IMAGE 1 HERO PORTFOLIO HEADER */}
       <div className="pb-3 border-b border-[#E2E7F0] dark:border-[#232A3B] flex flex-col lg:flex-row lg:items-end justify-between gap-3">
         <div className="min-w-0 space-y-1">
+          <h1 className="font-heading text-[18px] sm:text-[20px] font-semibold tracking-tight text-[#0F172A] dark:text-[#F1F5F9]">
+            Portfolio Manager
+          </h1>
           <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#475569] dark:text-[#8C95AA]">
             <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
               {activePortfolio?.name ?? 'Portofolio Utama'}

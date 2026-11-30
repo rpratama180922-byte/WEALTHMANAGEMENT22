@@ -81,6 +81,23 @@
     min-height: 100dvh;
   }
 
+  .wt-reference-dashboard {
+    --wt-card-radius: 8px;
+  }
+
+  .wt-reference-dashboard > section,
+  .wt-reference-dashboard section {
+    border-radius: var(--wt-card-radius);
+  }
+
+  .wt-reference-dashboard [data-testid="dashboard-kpi-strip"] {
+    border-radius: var(--wt-card-radius);
+  }
+
+  .wt-reference-dashboard [data-testid="dashboard-kpi-strip"] > div {
+    background-image: linear-gradient(to right, transparent, transparent);
+  }
+
   .wt-safe-top {
     padding-top: env(safe-area-inset-top, 0px);
   }
